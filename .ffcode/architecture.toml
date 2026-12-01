@@ -1,0 +1,81 @@
+# Inferred by `ff arch infer` from directories, imports, names and .ffcode/arch-answers.toml. Review before trusting.
+[architecture]
+style = "packages"      # rest-layered | mvc | hexagonal | components ...
+summary = "Layers of clients/capacitor (TypeScript BLE client); firmware C++ modules are not modelled, see CLAUDE.md"
+
+[[layer]]
+# 1 files, level 3; imports: backend 1/1, keystore 1/1, relay 1/1, connection 1/1, types 1/1, protocol 1/1, discovery 1/1
+name = "client"
+paths = ["clients/capacitor/src/client.ts"]
+may_import = ["backend", "connection", "discovery", "keystore", "protocol", "relay", "types"]
+example = "clients/capacitor/src/client.ts"
+
+[[layer]]
+# 1 files, level 1; imports: protocol 1/1, types 1/1
+name = "config"
+paths = ["clients/capacitor/src/config.ts"]
+may_import = ["protocol", "types"]
+example = "clients/capacitor/src/config.ts"
+
+[[layer]]
+# 1 files, level 1; imports: protocol 1/1, types 1/1
+name = "status"
+paths = ["clients/capacitor/src/status.ts"]
+may_import = ["protocol", "types"]
+example = "clients/capacitor/src/status.ts"
+
+[[layer]]
+# 1 files, level 1; imports: types 1/1
+name = "backend"
+paths = ["clients/capacitor/src/backend.ts"]
+may_import = ["types"]
+example = "clients/capacitor/src/backend.ts"
+
+[[layer]]
+# 1 files, level 1; imports: protocol 1/1, types 1/1
+name = "control"
+paths = ["clients/capacitor/src/control.ts"]
+may_import = ["protocol", "types"]
+example = "clients/capacitor/src/control.ts"
+
+[[layer]]
+# 1 files, level 1; imports: protocol 1/1, connection 1/1, types 1/1
+name = "discovery"
+paths = ["clients/capacitor/src/discovery.ts"]
+may_import = ["connection", "protocol", "types"]
+example = "clients/capacitor/src/discovery.ts"
+
+[[layer]]
+# 1 files, level 1; imports: protocol 1/1
+name = "keystore"
+paths = ["clients/capacitor/src/keystore.ts"]
+may_import = ["protocol"]
+example = "clients/capacitor/src/keystore.ts"
+
+[[layer]]
+# 1 files, level 2; imports: control 1/1, protocol 1/1, types 1/1
+name = "relay"
+paths = ["clients/capacitor/src/relay.ts"]
+may_import = ["control", "protocol", "types"]
+example = "clients/capacitor/src/relay.ts"
+
+[[layer]]
+# 1 files, level 0; imports: no imports of other layers seen
+name = "connection"
+paths = ["clients/capacitor/src/connection.ts"]
+may_import = []   # imports no other layer
+example = "clients/capacitor/src/connection.ts"
+
+[[layer]]
+# 1 files, level 0; imports: no imports of other layers seen
+name = "protocol"
+paths = ["clients/capacitor/src/protocol.ts"]
+may_import = []   # imports no other layer
+example = "clients/capacitor/src/protocol.ts"
+
+[[layer]]
+# 1 files, level 0; imports: no imports of other layers seen
+name = "types"
+paths = ["clients/capacitor/src/types.ts"]
+may_import = []   # imports no other layer
+example = "clients/capacitor/src/types.ts"

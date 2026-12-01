@@ -87,7 +87,7 @@ dispatches two gestures:
 `firmware/sailframes_edge/User_Setup.h`). Portrait orientation
 (`tft.setRotation(2)`), inverted colors (`tft.invertDisplay(true)` — this
 specific panel needs it for correct colors), PWM-dimmable backlight on
-GPIO25 (`TFT_BL_PIN`) — full brightness while recording
+GPIO19 (`TFT_BL`, `User_Setup.h`) — full brightness while recording
 (`TFT_BL_DUTY_RECORDING`, ~80%) and dimmed otherwise
 (`TFT_BL_DUTY_IDLE`, ~50%) to save power, since the backlight is the
 single largest current draw in the system.
