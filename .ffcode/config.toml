@@ -1,0 +1,36 @@
+[project]
+name = "xgsail-e1"
+languages = []
+
+[commands]  # run from the project root; empty or missing = skipped. Wrap in docker/ssh here if needed.
+
+# format_check = ""
+# lint = ""
+typecheck = "npm --prefix clients/capacitor run build -- --noEmit"
+# test = ""
+# test_one = ""
+build = "arduino-cli compile --fqbn esp32:esp32:esp32:PartitionScheme=custom,FlashFreq=80 firmware/sailframes_edge && npm --prefix clients/capacitor run build"
+
+[limits]  # used by ffcode lint; project overrides of the defaults
+max_function_lines = 50
+max_file_lines = 500
+max_params = 5
+max_line_length = 100
+dup_window = 10
+
+[commit]
+style = "imperative"  # conventional | imperative
+max_subject = 72
+
+# coverage = ""   # e.g. "pytest --cov=. --cov-report=xml"; then set [coverage] report
+[coverage]
+# report = "coverage.xml"  # Cobertura, Clover or lcov
+# min = 80  # minimum diff coverage in percent
+
+# [mutation]  # optional, slow: areas where a surviving mutant costs money or data
+# critical = ["services/payments/**"]
+# command = "mutmut run --paths-to-mutate {files}"
+
+[check]
+secrets = true
+base = "main"  # branch used for --changed
