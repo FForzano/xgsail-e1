@@ -31,7 +31,10 @@ and a serial/telnet console.
 | GPIO5 | SPI CS (VSPI) | TFT |
 | GPIO2 | Data/Command | TFT |
 | GPIO4 | Reset | TFT |
-| GPIO25 | Backlight (PWM) | TFT |
+| GPIO18 | SPI CLK (VSPI) | TFT |
+| GPIO23 | SPI MOSI (VSPI) | TFT |
+| GPIO25 | SPI MISO (VSPI) | TFT |
+| GPIO19 | Backlight (PWM) | TFT |
 | GPIO27 | SPI CS (HSPI) | SD card |
 | GPIO14 | SPI CLK (HSPI) | SD card |
 | GPIO35 | SPI MISO (HSPI) | SD card |

@@ -19,7 +19,7 @@
 #define TFT_CS_PIN    5   // LCD chip select
 #define TFT_DC_PIN    2   // Data/Command (also used as LED_PIN on old board)
 #define TFT_RST_PIN   4   // LCD reset
-#define TFT_BL_PIN    25  // Backlight PWM
+// Backlight pin: TFT_BL, defined in User_Setup.h (the single source of truth)
 
 // Adaptive backlight (2026.05.26.04). Backlight is the dominant load
 // in the power budget (~40% of total system draw). Dimming when not

@@ -258,15 +258,16 @@ void setup() {
 
   // TFT Display - Initialize AFTER SD
   Serial.println("[TFT] Initializing ST7796U...");
-  // Backlight via PWM so we can dim during idle. Init at IDLE level —
-  // updateBacklight() in the loop pushes to RECORDING when logging starts.
-  // Core 3.x ledcAttach: one call attaches a pin with freq + resolution,
-  // and ledcWrite addresses the PIN (not a channel) thereafter.
-  ledcAttach(TFT_BL_PIN, TFT_BL_PWM_FREQ, TFT_BL_PWM_RES);
-  ledcWrite(TFT_BL_PIN, TFT_BL_DUTY_IDLE);
   tft.init();
   tft.setRotation(2);  // Portrait orientation (180° from rotation 0)
   tft.invertDisplay(true);  // Required for correct colors on this ST7796 panel
+  // Backlight via PWM so we can dim during idle. Init at IDLE level —
+  // the display tick in loop() pushes to RECORDING when logging starts.
+  // Must come after tft.init(), which drives TFT_BL as a plain GPIO and
+  // would detach the PWM. Core 3.x ledcAttach: one call attaches a pin with
+  // freq + resolution, and ledcWrite addresses the PIN (not a channel).
+  ledcAttach(TFT_BL, TFT_BL_PWM_FREQ, TFT_BL_PWM_RES);
+  ledcWrite(TFT_BL, TFT_BL_DUTY_IDLE);
   tft.fillScreen(COLOR_BG);
   oledOK = true;
   Serial.println("[TFT] ST7796U initialized (320x480 portrait)");
@@ -676,7 +677,7 @@ void loop() {
     static uint8_t bl_current = TFT_BL_DUTY_IDLE;
     uint8_t bl_target = logging ? TFT_BL_DUTY_RECORDING : TFT_BL_DUTY_IDLE;
     if (bl_target != bl_current) {
-      ledcWrite(TFT_BL_PIN, bl_target);
+      ledcWrite(TFT_BL, bl_target);
       bl_current = bl_target;
     }
     lastDisp = now;
