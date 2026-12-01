@@ -1,18 +1,32 @@
 # Inferred by `ff arch infer` from directories, imports, names and .ffcode/arch-answers.toml. Review before trusting.
 [architecture]
 style = "packages"      # rest-layered | mvc | hexagonal | components ...
-summary = "Layers of clients/capacitor (TypeScript BLE client); firmware C++ modules are not modelled, see CLAUDE.md"
+summary = "One layer per firmware header/source pair and per TypeScript client file; may_import records the current dependencies (including the existing firmware include cycle, SF.9), see .ffcode/context.md"
 
 [[layer]]
-# 1 files, level 3; imports: backend 1/1, keystore 1/1, relay 1/1, connection 1/1, types 1/1, protocol 1/1, discovery 1/1
+# 1 files, level 0; imports: no imports of other layers seen
+name = "BNO085_100k"
+paths = ["firmware/sailframes_edge/BNO085_100k.h"]
+may_import = []   # imports no other layer
+example = "firmware/sailframes_edge/BNO085_100k.h"
+
+[[layer]]
+# 1 files, level 3; imports: protocol 1/1, relay 1/1, discovery 1/1, types 1/1, keystore 1/1, backend 1/1, connection 1/1
 name = "client"
 paths = ["clients/capacitor/src/client.ts"]
 may_import = ["backend", "connection", "discovery", "keystore", "protocol", "relay", "types"]
 example = "clients/capacitor/src/client.ts"
 
 [[layer]]
+# 1 files, level 6; imports: rtk_relay 1/1, pressure 1/1, imu 1/1, telnet 1/1, device_auth 1/1, shared_state 1/1, ble_relay 1/1, button 1/1, display 1/1, upload 1/1, storage 1/1, ocs 1/1, mesh 1/1, wind_sensor 1/1, console 1/1, battery 1/1, recording 1/1, sailframes_edge_config 1/1, gnss 1/1, v2_types 1/1
+name = "sailframes_edge"
+paths = ["firmware/sailframes_edge/sailframes_edge.ino"]
+may_import = ["battery", "ble_relay", "button", "console", "device_auth", "display", "gnss", "imu", "mesh", "ocs", "pressure", "recording", "rtk_relay", "sailframes_edge_config", "shared_state", "storage", "telnet", "upload", "v2_types", "wind_sensor"]
+example = "firmware/sailframes_edge/sailframes_edge.ino"
+
+[[layer]]
 # 1 files, level 1; imports: protocol 1/1, types 1/1
-name = "config"
+name = "src_config"
 paths = ["clients/capacitor/src/config.ts"]
 may_import = ["protocol", "types"]
 example = "clients/capacitor/src/config.ts"
@@ -25,11 +39,25 @@ may_import = ["protocol", "types"]
 example = "clients/capacitor/src/status.ts"
 
 [[layer]]
+# 1 files, level 0; imports: no imports of other layers seen
+name = "User_Setup"
+paths = ["firmware/sailframes_edge/User_Setup.h"]
+may_import = []   # imports no other layer
+example = "firmware/sailframes_edge/User_Setup.h"
+
+[[layer]]
 # 1 files, level 1; imports: types 1/1
 name = "backend"
 paths = ["clients/capacitor/src/backend.ts"]
 may_import = ["types"]
 example = "clients/capacitor/src/backend.ts"
+
+[[layer]]
+# 2 files, level 5; imports: recording 1/2, ble_relay 1/2, sailframes_edge_config 1/2
+name = "button"
+paths = ["firmware/sailframes_edge/button.cpp", "firmware/sailframes_edge/button.h"]
+may_import = ["ble_relay", "recording", "sailframes_edge_config"]
+example = "firmware/sailframes_edge/button.h"
 
 [[layer]]
 # 1 files, level 1; imports: protocol 1/1, types 1/1
@@ -39,7 +67,7 @@ may_import = ["protocol", "types"]
 example = "clients/capacitor/src/control.ts"
 
 [[layer]]
-# 1 files, level 1; imports: protocol 1/1, connection 1/1, types 1/1
+# 1 files, level 1; imports: connection 1/1, protocol 1/1, types 1/1
 name = "discovery"
 paths = ["clients/capacitor/src/discovery.ts"]
 may_import = ["connection", "protocol", "types"]
@@ -53,11 +81,18 @@ may_import = ["protocol"]
 example = "clients/capacitor/src/keystore.ts"
 
 [[layer]]
-# 1 files, level 2; imports: control 1/1, protocol 1/1, types 1/1
+# 1 files, level 2; imports: protocol 1/1, control 1/1, types 1/1
 name = "relay"
 paths = ["clients/capacitor/src/relay.ts"]
 may_import = ["control", "protocol", "types"]
 example = "clients/capacitor/src/relay.ts"
+
+[[layer]]
+# 2 files, level 4; imports: display 1/2, upload 1/2, storage 1/2, imu 1/2, pressure 1/2, mesh 1/2, wind_sensor 1/2, battery 1/2, device_auth 1/2, recording 1/2, sailframes_edge_config 1/2, shared_state 1/2, gnss 1/2, ota 1/2
+name = "ble_relay"
+paths = ["firmware/sailframes_edge/ble_relay.cpp", "firmware/sailframes_edge/ble_relay.h"]
+may_import = ["battery", "device_auth", "display", "gnss", "imu", "mesh", "ota", "pressure", "recording", "sailframes_edge_config", "shared_state", "storage", "upload", "wind_sensor"]
+example = "firmware/sailframes_edge/ble_relay.h"
 
 [[layer]]
 # 1 files, level 0; imports: no imports of other layers seen
@@ -65,6 +100,83 @@ name = "connection"
 paths = ["clients/capacitor/src/connection.ts"]
 may_import = []   # imports no other layer
 example = "clients/capacitor/src/connection.ts"
+
+[[layer]]
+# 2 files, level 3; imports: upload 1/2, storage 1/2, sailframes_edge_config 1/2
+name = "ota"
+paths = ["firmware/sailframes_edge/ota.cpp", "firmware/sailframes_edge/ota.h"]
+may_import = ["sailframes_edge_config", "storage", "upload"]
+example = "firmware/sailframes_edge/ota.h"
+
+[[layer]]
+# 2 files, level 3; imports: rtk_relay 1/2, imu 1/2, pressure 1/2, telnet 1/2, device_auth 1/2, sailframes_edge_config 1/2, display 1/2, upload 1/2, storage 1/2, ocs 1/2, mesh 1/2, wind_sensor 1/2, battery 1/2, recording 1/2, shared_state 1/2, gnss 1/2, v2_types 1/2
+name = "console"
+paths = ["firmware/sailframes_edge/console.cpp", "firmware/sailframes_edge/console.h"]
+may_import = ["battery", "device_auth", "display", "gnss", "imu", "mesh", "ocs", "pressure", "recording", "rtk_relay", "sailframes_edge_config", "shared_state", "storage", "telnet", "upload", "v2_types", "wind_sensor"]
+example = "firmware/sailframes_edge/console.h"
+
+[[layer]]
+# 2 files, level 3; imports: console 1/2, sailframes_edge_config 1/2, shared_state 1/2
+name = "telnet"
+paths = ["firmware/sailframes_edge/telnet.cpp", "firmware/sailframes_edge/telnet.h"]
+may_import = ["console", "sailframes_edge_config", "shared_state"]
+example = "firmware/sailframes_edge/telnet.h"
+
+[[layer]]
+# 2 files, level 2; imports: sailframes_edge_config 1/2
+name = "device_auth"
+paths = ["firmware/sailframes_edge/device_auth.cpp", "firmware/sailframes_edge/device_auth.h"]
+may_import = ["sailframes_edge_config"]
+example = "firmware/sailframes_edge/device_auth.h"
+
+[[layer]]
+# 2 files, level 3; imports: display 1/2, storage 1/2, sailframes_edge_config 1/2
+name = "battery"
+paths = ["firmware/sailframes_edge/battery.cpp", "firmware/sailframes_edge/battery.h"]
+may_import = ["display", "sailframes_edge_config", "storage"]
+example = "firmware/sailframes_edge/battery.h"
+
+[[layer]]
+# 2 files, level 3; imports: upload 1/2, imu 1/2, mesh 1/2, shared_state 1/2, sailframes_edge_config 1/2, gnss 1/2, v2_types 1/2
+name = "ocs"
+paths = ["firmware/sailframes_edge/ocs.cpp", "firmware/sailframes_edge/ocs.h"]
+may_import = ["gnss", "imu", "mesh", "sailframes_edge_config", "shared_state", "upload", "v2_types"]
+example = "firmware/sailframes_edge/ocs.h"
+
+[[layer]]
+# 2 files, level 3; imports: mesh 2/2, upload 1/2, storage 1/2, shared_state 1/2, sailframes_edge_config 1/2, gnss 1/2, v2_types 1/2
+name = "rtk_relay"
+paths = ["firmware/sailframes_edge/rtk_relay.cpp", "firmware/sailframes_edge/rtk_relay.h"]
+may_import = ["gnss", "mesh", "sailframes_edge_config", "shared_state", "storage", "upload", "v2_types"]
+example = "firmware/sailframes_edge/rtk_relay.cpp"
+
+[[layer]]
+# 2 files, level 3; imports: display 1/2, upload 1/2, storage 1/2, shared_state 1/2, sailframes_edge_config 1/2, gnss 1/2
+name = "wind_sensor"
+paths = ["firmware/sailframes_edge/wind_sensor.cpp", "firmware/sailframes_edge/wind_sensor.h"]
+may_import = ["display", "gnss", "sailframes_edge_config", "shared_state", "storage", "upload"]
+example = "firmware/sailframes_edge/wind_sensor.h"
+
+[[layer]]
+# 2 files, level 3; imports: upload 1/2, storage 1/2, ocs 1/2, imu 1/2, pressure 1/2, mesh 1/2, wind_sensor 1/2, battery 1/2, recording 1/2, sailframes_edge_config 1/2, gnss 1/2, v2_types 1/2, User_Setup 1/2
+name = "display"
+paths = ["firmware/sailframes_edge/display.cpp", "firmware/sailframes_edge/display.h"]
+may_import = ["User_Setup", "battery", "gnss", "imu", "mesh", "ocs", "pressure", "recording", "sailframes_edge_config", "storage", "upload", "v2_types", "wind_sensor"]
+example = "firmware/sailframes_edge/display.h"
+
+[[layer]]
+# 2 files, level 3; imports: gnss 1/2, storage 1/2, shared_state 1/2
+name = "pressure"
+paths = ["firmware/sailframes_edge/pressure.cpp", "firmware/sailframes_edge/pressure.h"]
+may_import = ["gnss", "shared_state", "storage"]
+example = "firmware/sailframes_edge/pressure.h"
+
+[[layer]]
+# 2 files, level 3; imports: upload 1/2, storage 1/2, shared_state 1/2, sailframes_edge_config 1/2, gnss 1/2
+name = "recording"
+paths = ["firmware/sailframes_edge/recording.cpp", "firmware/sailframes_edge/recording.h"]
+may_import = ["gnss", "sailframes_edge_config", "shared_state", "storage", "upload"]
+example = "firmware/sailframes_edge/recording.h"
 
 [[layer]]
 # 1 files, level 0; imports: no imports of other layers seen
@@ -79,3 +191,61 @@ name = "types"
 paths = ["clients/capacitor/src/types.ts"]
 may_import = []   # imports no other layer
 example = "clients/capacitor/src/types.ts"
+
+[[layer]]
+# 2 files, level 3; imports: gnss 1/2, storage 1/2, sailframes_edge_config 1/2
+name = "imu"
+paths = ["firmware/sailframes_edge/imu.cpp", "firmware/sailframes_edge/imu.h"]
+may_import = ["gnss", "sailframes_edge_config", "storage"]
+example = "firmware/sailframes_edge/imu.h"
+
+[[layer]]
+# 2 files, level 3; imports: v2_types 2/2, upload 1/2, rtk_relay 1/2, storage 1/2, ocs 1/2, imu 1/2, shared_state 1/2, gnss 1/2, sailframes_edge_config 1/2
+name = "mesh"
+paths = ["firmware/sailframes_edge/mesh.cpp", "firmware/sailframes_edge/mesh.h"]
+may_import = ["gnss", "imu", "ocs", "rtk_relay", "sailframes_edge_config", "shared_state", "storage", "upload", "v2_types"]
+example = "firmware/sailframes_edge/mesh.h"
+
+[[layer]]
+# 2 files, level 3; imports: rtk_relay 1/2, imu 1/2, pressure 1/2, telnet 1/2, device_auth 1/2, sailframes_edge_config 1/2, display 1/2, storage 1/2, ocs 1/2, mesh 1/2, wind_sensor 1/2, battery 1/2, recording 1/2, shared_state 1/2, gnss 1/2, ota 1/2, v2_types 1/2
+name = "upload"
+paths = ["firmware/sailframes_edge/upload.cpp", "firmware/sailframes_edge/upload.h"]
+may_import = ["battery", "device_auth", "display", "gnss", "imu", "mesh", "ocs", "ota", "pressure", "recording", "rtk_relay", "sailframes_edge_config", "shared_state", "storage", "telnet", "v2_types", "wind_sensor"]
+example = "firmware/sailframes_edge/upload.h"
+
+[[layer]]
+# 2 files, level 0; imports: no imports of other layers seen
+name = "v2_types"
+paths = ["firmware/sailframes_edge/v2_types.cpp", "firmware/sailframes_edge/v2_types.h"]
+may_import = []   # imports no other layer
+example = "firmware/sailframes_edge/v2_types.cpp"
+
+[[layer]]
+# 2 files, level 0; imports: no imports of other layers seen
+name = "shared_state"
+paths = ["firmware/sailframes_edge/shared_state.cpp", "firmware/sailframes_edge/shared_state.h"]
+may_import = []   # imports no other layer
+example = "firmware/sailframes_edge/shared_state.cpp"
+
+[[layer]]
+# 2 files, level 3; imports: rtk_relay 1/2, v2_types 1/2, sailframes_edge_config 1/2
+name = "gnss"
+paths = ["firmware/sailframes_edge/gnss.cpp", "firmware/sailframes_edge/gnss.h"]
+may_import = ["rtk_relay", "sailframes_edge_config", "v2_types"]
+example = "firmware/sailframes_edge/gnss.h"
+
+[[layer]]
+# 2 files, level 3; imports: imu 1/2, pressure 1/2, console 1/2, shared_state 1/2, sailframes_edge_config 1/2, gnss 1/2
+name = "storage"
+paths = ["firmware/sailframes_edge/storage.cpp", "firmware/sailframes_edge/storage.h"]
+may_import = ["console", "gnss", "imu", "pressure", "sailframes_edge_config", "shared_state"]
+example = "firmware/sailframes_edge/storage.h"
+
+[[layer]]
+# 2 files, level 1; imports: v2_types 1/2
+name = "sailframes_edge_config"
+paths = ["firmware/sailframes_edge/config.cpp", "firmware/sailframes_edge/config.h"]
+may_import = ["v2_types"]
+example = "firmware/sailframes_edge/config.cpp"
+
+# cycles (layers that import one another): battery <-> console <-> display <-> gnss <-> imu <-> mesh <-> ocs <-> ota <-> pressure <-> recording <-> rtk_relay <-> storage <-> telnet <-> upload <-> wind_sensor

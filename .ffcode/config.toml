@@ -1,6 +1,6 @@
 [project]
 name = "xgsail-e1"
-languages = []
+languages = ["typescript", "cpp", "arduino"]
 
 [commands]  # run from the project root; empty or missing = skipped. Wrap in docker/ssh here if needed.
 
